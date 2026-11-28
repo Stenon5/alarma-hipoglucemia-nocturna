@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diapositiva del pitch · Challenge de Ingeniería Biomédica</title>
+<!-- Una sola diapositiva de 1920 x 1080 px. Se exporta a PDF y PNG con exportar_diapositiva.ps1.
+     Usa las fuentes Literata y Montserrat instaladas en el equipo y los colores de los informes de laboratorio. -->
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --azul: #004E9A; --texto: #16223D; --gris: #5F7196; --suave: #F5F8FC; --linea: #D5DCEA; }
+  html, body { width: 1920px; height: 1080px; }
+  body {
+    font-family: "Literata", Georgia, serif; color: var(--texto); background: #fff;
+    padding: 38px 60px 32px; overflow: hidden;
+    display: grid; grid-template-rows: auto auto auto auto; align-content: space-between;
+  }
+  .rot { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--azul); font-size: 25px; }
+  .rot .n { display: inline-block; background: var(--azul); color: #fff; border-radius: 6px; padding: 1px 9px; margin-right: 10px; letter-spacing: 1px; }
+
+  /* Encabezado */
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 5px solid var(--azul); padding-bottom: 12px; }
+  h1 { font-size: 60px; font-weight: 700; color: var(--azul); line-height: 1.05; }
+  .bajada { font-size: 33px; color: var(--gris); font-style: italic; margin-top: 6px; }
+  .grupo { font-family: "Montserrat", Arial, sans-serif; font-size: 22px; color: var(--gris); text-align: right; line-height: 1.4; white-space: nowrap; }
+  .grupo b { color: var(--azul); }
+
+  /* Fila 1: problema y mecanismos */
+  .fila1 { display: grid; grid-template-columns: 600px 1fr; column-gap: 44px; }
+  .cifra { font-size: 92px; font-weight: 700; color: var(--azul); line-height: 1; margin-top: 8px; white-space: nowrap; }
+  .cifra-pie { font-size: 34px; margin-top: 4px; }
+  .pregunta { font-size: 30px; font-style: italic; color: var(--gris); margin-top: 16px; }
+  .puntos { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+  .puntos svg { flex: none; }
+  .puntos span { font-size: 30px; line-height: 1.1; white-space: nowrap; }
+  .puntos b { color: var(--azul); }
+
+  .mecs { display: grid; row-gap: 14px; margin-top: 12px; }
+  .mec { display: grid; grid-template-columns: 196px 1fr; column-gap: 22px; align-items: center; background: var(--suave); border-left: 8px solid var(--azul); padding: 10px 22px 10px 16px; }
+  .nucleo { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 1px; text-transform: uppercase; color: var(--azul); line-height: 1.15; }
+  .mec p { font-size: 35px; line-height: 1.18; }
+
+  /* Fila 2: solución */
+  .pasos { display: grid; grid-template-columns: 1fr 1.05fr 1.2fr 1.45fr; column-gap: 50px; margin-top: 12px; }
+  .paso { position: relative; background: var(--suave); border-top: 8px solid var(--azul); padding: 12px 20px 14px; }
+  .paso + .paso::before { content: ""; position: absolute; left: -40px; top: 50%; transform: translateY(-50%); border: 16px solid transparent; border-left: 26px solid var(--azul); border-right: 0; }
+  .paso .rot { font-size: 23px; }
+  .fuerte { font-size: 42px; font-weight: 700; line-height: 1.1; margin-top: 10px; }
+  .det { font-size: 32px; line-height: 1.16; margin-top: 8px; }
+  .formula { font-size: 37px; font-weight: 700; white-space: nowrap; margin-top: 6px; }
+  .formula i { font-weight: 400; }
+  .salida { display: grid; grid-template-columns: 54px 1fr; column-gap: 10px; align-items: start; margin-top: 8px; }
+  .salida .num { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: 34px; color: #fff; background: var(--azul); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+  .salida p { font-size: 32px; line-height: 1.14; }
+
+  /* Pie: evidencia y límites */
+  footer { display: grid; grid-template-columns: auto auto 1fr; column-gap: 46px; align-items: center; border-top: 3px solid var(--linea); padding-top: 12px; }
+  .dato { display: flex; align-items: center; gap: 16px; }
+  .dato .valor { font-size: 50px; font-weight: 700; color: var(--azul); white-space: nowrap; line-height: 1; }
+  .dato .texto { font-size: 27px; line-height: 1.15; }
+  .dato .texto small { display: block; font-size: 21px; color: var(--gris); font-family: "Montserrat", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Hipoglucemia nocturna en diabetes tipo 1</h1>
+    <div class="bajada">Un complemento para el monitor y la bomba: frena la insulina y despierta a tiempo</div>
+  </div>
+  <div class="grupo"><b>Grupo 1</b> · Fisiología y Anatomía Humana · UTEM<br>E. Ríos · L. Valdebenito · N. Frieri</div>
+</header>
+
+<div class="fila1">
+  <section>
+    <div class="rot"><span class="n">01</span>Problema</div>
+    <div class="cifra">9,5 millones</div>
+    <div class="cifra-pie">de personas con diabetes tipo 1</div>
+    <div class="pregunta">Hipoglucemia al dormir: ¿quién despierta?</div>
+    <div class="puntos">
+      <svg width="312" height="34" viewBox="0 0 312 34" aria-hidden="true">
+        <g fill="none" stroke="#5F7196" stroke-width="3">
+          <circle cx="29" cy="17" r="7.5"/><circle cx="48" cy="17" r="7.5"/><circle cx="67" cy="17" r="7.5"/><circle cx="86" cy="17" r="7.5"/><circle cx="105" cy="17" r="7.5"/><circle cx="124" cy="17" r="7.5"/><circle cx="143" cy="17" r="7.5"/><circle cx="162" cy="17" r="7.5"/><circle cx="181" cy="17" r="7.5"/><circle cx="200" cy="17" r="7.5"/><circle cx="219" cy="17" r="7.5"/><circle cx="238" cy="17" r="7.5"/><circle cx="257" cy="17" r="7.5"/><circle cx="276" cy="17" r="7.5"/><circle cx="295" cy="17" r="7.5"/>
+        </g>
+        <circle cx="10" cy="17" r="9" fill="#004E9A"/>
+      </svg>
+      <span><b>1 de 16</b> con diabetes</span>
+    </div>
+    <div class="puntos">
+      <svg width="312" height="34" viewBox="0 0 312 34" aria-hidden="true">
+        <g fill="#004E9A">
+          <circle cx="10" cy="17" r="9"/><circle cx="29" cy="17" r="9"/><circle cx="48" cy="17" r="9"/><circle cx="67" cy="17" r="9"/><circle cx="86" cy="17" r="9"/><circle cx="105" cy="17" r="9"/><circle cx="124" cy="17" r="9"/><circle cx="143" cy="17" r="9"/><circle cx="162" cy="17" r="9"/><circle cx="181" cy="17" r="9"/>
+        </g>
+        <g fill="none" stroke="#5F7196" stroke-width="3">
+          <circle cx="200" cy="17" r="7.5"/><circle cx="219" cy="17" r="7.5"/><circle cx="238" cy="17" r="7.5"/><circle cx="257" cy="17" r="7.5"/><circle cx="276" cy="17" r="7.5"/><circle cx="295" cy="17" r="7.5"/>
+        </g>
+      </svg>
+      <span><b>10 de 16</b> sanas</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="rot"><span class="n">02</span>Mecanismo <span class="n" style="margin-left:26px">03</span>Núcleos de la asignatura</div>
+    <div class="mecs">
+      <div class="mec"><div class="nucleo">Núcleo 2<br>Homeostasis</div><p>La insulina inyectada <b>no se puede retirar</b> y el glucagón se pierde.</p></div>
+      <div class="mec"><div class="nucleo">Núcleo 6<br>Autónomo</div><p>El sueño debilita el aviso simpático: <b>la persona no despierta</b>.</p></div>
+      <div class="mec"><div class="nucleo">Núcleo 3<br>Transporte</div><p>El sensor mide el líquido intersticial, con <b>5 a 10 min de retraso</b>.</p></div>
+    </div>
+  </section>
+</div>
+
+<section>
+  <div class="rot">Solución: lo que mide y lo que hace</div>
+  <div class="pasos">
+    <div class="paso">
+      <div class="rot"><span class="n">04</span>Variable</div>
+      <div class="fuerte">Glucosa intersticial</div>
+      <div class="det">cada 5 min, durante el sueño</div>
+    </div>
+    <div class="paso">
+      <div class="rot"><span class="n">05</span>Transducción</div>
+      <div class="fuerte">Sensor enzimático</div>
+      <div class="det">la glucosa oxidasa genera una corriente en un electrodo</div>
+    </div>
+    <div class="paso">
+      <div class="rot">Modelo</div>
+      <svg width="100%" height="104" viewBox="0 0 400 104" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="margin-top:4px">
+        <line x1="0" y1="78" x2="400" y2="78" stroke="#5F7196" stroke-width="2.5" stroke-dasharray="7 7"/>
+        <path d="M58,8 C150,10 215,34 300,92" fill="none" stroke="#5F7196" stroke-width="5" stroke-dasharray="13 9" stroke-linecap="round"/>
+        <path d="M6,8 C98,10 163,34 248,92" fill="none" stroke="#004E9A" stroke-width="6.5" stroke-linecap="round"/>
+        <text x="18" y="56" font-family="Montserrat, Arial" font-weight="700" font-size="23" fill="#004E9A">sangre</text>
+        <text x="262" y="38" font-family="Montserrat, Arial" font-weight="700" font-size="23" fill="#5F7196">sensor</text>
+        <text x="352" y="72" font-family="Montserrat, Arial" font-weight="700" font-size="21" fill="#5F7196">80</text>
+      </svg>
+      <div class="formula">G<sub>s</sub> ≈ G + τ · dG/dt</div>
+      <div class="det">proyección a 30 min</div>
+    </div>
+    <div class="paso">
+      <div class="rot"><span class="n">06</span>Salida</div>
+      <div class="salida"><div class="num">1</div><p><b>Suspende la insulina basal</b> si la proyección baja de 80 mg/dL</p></div>
+      <div class="salida"><div class="num">2</div><p><b>Alarma</b> que solo se detiene al <b>confirmar el despertar</b></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="dato"><div class="valor">33 % → 21 %</div><div class="texto">de noches con hipoglucemia<br>al suspender la insulina<small>Maahs et al., 2014</small></div></div>
+  <div class="dato"><div class="valor">29 %</div><div class="texto">de las alarmas<br>despierta<small>Buckingham et al., 2005</small></div></div>
+  <div class="dato"><div class="texto"><b style="color:var(--azul)">Límites:</b> exige bomba, el retraso varía entre personas y dormir sobre el sensor da lecturas falsas.</div></div>
+</footer>
+
+</body>
+</html>

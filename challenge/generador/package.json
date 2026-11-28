@@ -1,0 +1,9 @@
+{
+  "name": "generador-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Genera el docx del documento final del Challenge",
+  "dependencies": {
+    "docx": "^9.15.0"
+  }
+}
