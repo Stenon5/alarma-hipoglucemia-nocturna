@@ -1,0 +1,41 @@
+politica,tipo,metrica,media,sd,lo,hi
+0,estable,hipo70,0,0,0,0
+0,estable,hipo60,0,0,0,0
+0,estable,cgm60,0,0,0,0
+0,estable,min70,0,0,0,0
+0,estable,min54,0,0,0,0
+0,estable,nadir,130.517,11.1759,129.454,131.551
+0,estable,min_suspension,0,0,0,0
+0,estable,G480,131.188,10.4459,130.183,132.147
+0,estable,alto180,0,0,0,0
+0,estable,alarma_C70,0,0,0,0
+0,basal excesiva,hipo70,0.05,0.218492,0.02,0.085
+0,basal excesiva,hipo60,0,0,0,0
+0,basal excesiva,cgm60,0.025,0.156517,0.005,0.05
+0,basal excesiva,min70,2.43,12.9221,0.7995,4.476
+0,basal excesiva,min54,0,0,0,0
+0,basal excesiva,nadir,89.6118,15.3539,87.4191,91.7676
+0,basal excesiva,min_suspension,0,0,0,0
+0,basal excesiva,G480,89.6118,15.3539,87.4191,91.7676
+0,basal excesiva,alto180,0,0,0,0
+0,basal excesiva,alarma_C70,0.215,0.411853,0.16,0.275
+0,bolo,hipo70,1,0,1,1
+0,bolo,hipo60,0.886667,0.318062,0.833333,0.933333
+0,bolo,cgm60,0.98,0.140469,0.953333,1
+0,bolo,min70,249.893,51.9608,241.685,257.658
+0,bolo,min54,120.587,92.5061,106.718,134.503
+0,bolo,nadir,44.6806,11.9941,42.8388,46.4303
+0,bolo,min_suspension,0,0,0,0
+0,bolo,G480,69.9672,7.91548,68.7351,71.1409
+0,bolo,alto180,0,0,0,0
+0,bolo,alarma_C70,1,0,1,1
+0,después de ejercicio,hipo70,0.492,0.500939,0.432,0.552
+0,después de ejercicio,hipo60,0.228,0.420384,0.18,0.28
+0,después de ejercicio,cgm60,0.38,0.48636,0.3199,0.436
+0,después de ejercicio,min70,76.104,91.8731,64.919,86.7285
+0,después de ejercicio,min54,5.024,19.8575,2.7879,7.6804
+0,después de ejercicio,nadir,78.8704,23.1931,76.2995,81.6962
+0,después de ejercicio,min_suspension,0,0,0,0
+0,después de ejercicio,G480,78.8855,23.2211,76.3146,81.7261
+0,después de ejercicio,alto180,0,0,0,0
+0,después de ejercicio,alarma_C70,0.544,0.499059,0.48,0.6041

@@ -57,7 +57,8 @@ El panel reúne a la jefatura de carrera y a docentes de Informática y Computac
 | Pregunta | Respuesta corta | Respaldo |
 |---|---|---|
 | ¿Qué algoritmo usan? | Un modelo de primer orden. El intersticio sigue a la sangre con una constante τ, así que despejamos la sangre: Gs ≈ G + τ·dG/dt. Después extendemos la tendencia a 30 min. | Documento, sección 2 |
-| Derivar una señal amplifica el ruido. ¿Cómo lo resuelven? | Es cierto, y lo declaramos como fuente de error. En la práctica se usa un filtro de Kalman, que ya se probó para predecir a 30 min con 90 % de sensibilidad y 79 % de especificidad. Es lo que usa la simulación de nuestro repositorio. | Palerm y Bequette 2007 |
+| Derivar una señal amplifica el ruido. ¿Cómo lo resuelven? | Es cierto, y lo declaramos como fuente de error. Por eso usamos un filtro de Kalman, que ya se probó para predecir a 30 min con 90 % de sensibilidad y 79 % de especificidad. En nuestra simulación, derivar directo dio 4 veces más falsas alarmas que el filtro (0,41 contra 0,11 por noche). | Palerm y Bequette 2007. Simulación del repositorio |
+| ¿Lo simularon? | Sí, en 1000 noches sintéticas. Corregir el retraso hizo sonar la alarma 5 min antes que el monitor solo, con 0,02 falsas alarmas más por noche. Suspender la insulina bajó las noches bajo 70 de 28 % a 15 %. Pero en 2 de cada 10 noches la glucosa igual bajó: ahí hace falta despertar a la persona. | Simulación del repositorio. Es sintética y no reemplaza un ensayo |
 | ¿Cómo probarían que funciona? | Durante varias noches comparamos la glucosa estimada con mediciones capilares y contamos hipoglucemias detectadas, falsas alarmas y minutos de adelanto. Además, cada alarma registra si la persona despertó, un dato que no encontramos medido desde 2005. | Documento, sección 4 |
 
 **Sobre la seguridad y el alcance**

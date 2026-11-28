@@ -1,0 +1,121 @@
+# Todos los valores numericos de la simulacion.
+# Cada uno lleva su fuente exacta o la palabra "supuesto".
+# Los tiempos van en minutos y la glucosa en mg/dL.
+
+semilla_maestra: 20261128          # supuesto, semilla maestra de las noches y del sensor
+semilla_bootstrap: 424242          # supuesto
+semilla_calibracion_kalman: 777    # supuesto, distinta de la maestra, solo afina q del filtro
+n_noches: 1000                     # diseno del trabajo
+n_noches_calibracion_kalman: 500   # supuesto
+n_remuestreos_bootstrap: 1000      # diseno del trabajo
+duracion_min: 480                  # diseno del trabajo, noche de 8 h (23:00 a 07:00)
+paso_muestreo_min: 5               # diseno del trabajo, muestreo del CGM y decisiones de la bomba
+
+fisiologia:                        # modelo de Hovorka 2004 (forma de Wilinska 2010), mmol/L, mU, kg, min
+  # Valores confirmados en una fuente secundaria (Tabla 1 del preprint arXiv 2609.31259, que usa los valores de
+  # Hovorka). No pude abrir el articulo original (Hovorka 2004) ni Wilinska 2010: PMC bloquea el acceso automatico.
+  # Por eso todos llevan "fuente secundaria" y los que no aparecen ahi "sin verificar".
+  peso: 70.0                       # kg, supuesto del diseno (los parametros por kg se escalan con el)
+  k12: 0.066                       # 1/min, Hovorka 2004 (fuente secundaria)
+  ka1: 0.006                       # 1/min, Hovorka 2004 (fuente secundaria)
+  ka2: 0.06                        # 1/min, Hovorka 2004 (fuente secundaria)
+  ka3: 0.03                        # 1/min, Hovorka 2004 (fuente secundaria)
+  SIT: 0.00512                     # 1/min por mU/L (51,2e-4), Hovorka 2004 (fuente secundaria)
+  SID: 0.00082                     # 1/min por mU/L (8,2e-4), Hovorka 2004 (fuente secundaria)
+  SIE: 0.052                       # 1/min por mU/L (520e-4), Hovorka 2004 (fuente secundaria)
+  EGP0: 0.0161                     # mmol/kg/min, Hovorka 2004 (fuente secundaria)
+  F01: 0.0097                      # mmol/kg/min, Hovorka 2004 (fuente secundaria)
+  VG: 0.16                         # L/kg, Hovorka 2004 (fuente secundaria)
+  VI: 0.12                         # L/kg, Hovorka 2004 (fuente secundaria)
+  ke: 0.138                        # 1/min, Hovorka 2004 (fuente secundaria)
+  tmaxI: 55.0                      # min, Hovorka 2004 (fuente secundaria, ahi llamado tau de absorcion de insulina)
+  umbral_F01c: 4.5                 # mmol/L, bajo este valor F01c = F01 G/4,5, sin verificar (dado por el diseno)
+  umbral_renal: 9.0                # mmol/L, aclaramiento renal desde aqui, sin verificar (dado por el diseno)
+  coef_renal: 0.003                # 1/min, FR = 0,003 (G - 9) VG, sin verificar (dado por el diseno)
+  mmol_a_mg: 18.0                  # factor de conversion de glucosa mmol/L a mg/dL, supuesto del diseno
+  Gb_min: 6.0                      # mmol/L, glucosa de equilibrio con la basal correcta, diseno del trabajo
+  Gb_max: 7.5                      # mmol/L, diseno del trabajo
+  SI_sd_log: 0.2                   # sd en log del factor comun de SIT, SID y SIE, diseno del trabajo
+  piso_G: 20.0                     # mg/dL, piso numerico, supuesto
+  G0_min: 110.0                    # mg/dL, glucosa inicial, diseno del trabajo
+  G0_max: 170.0                    # mg/dL, diseno del trabajo
+
+noches:
+  proporcion_estable: 0.4          # diseno del trabajo
+  proporcion_basal_excesiva: 0.2   # diseno del trabajo
+  proporcion_bolo: 0.15            # diseno del trabajo
+  proporcion_ejercicio: 0.25       # diseno del trabajo, noche despues de ejercicio
+  Mmax_min: 1.0                    # multiplicador maximo de SIT y SID, supuesto (rango elegido con calibrar_noches.py). Fenomeno: McMahon et al. 2007
+  Mmax_max: 3.0                    # supuesto (rango elegido con calibrar_noches.py)
+  tau_e_min: 60.0                  # min, constante de tiempo de m(t), supuesto
+  tau_e_max: 180.0                 # min, supuesto
+  f_min: 1.1                       # basal excesiva, u = f, supuesto (rango ajustado en la calibracion, ver docs/decisiones.md)
+  f_max: 1.4                       # supuesto (rango ajustado en la calibracion)
+  bolo_min: 180.0                  # minutos de basal, supuesto (rango ajustado en la calibracion)
+  bolo_max: 420.0                  # minutos de basal, supuesto (rango ajustado en la calibracion)
+  t_bolo_min: 0.0                  # min, diseno del trabajo
+  t_bolo_max: 180.0                # min, diseno del trabajo
+
+calibracion_exigida:               # criterios de diseno del trabajo, bucle abierto
+  frac_bajan_min: 0.4
+  frac_bajan_max: 0.7
+  nadir_mediano_min: 45.0
+  nadir_mediano_max: 60.0
+  pendiente_max_min: 0.5           # mg/dL/min, mediana de la pendiente maxima de caida de las que bajan
+  pendiente_max_max: 2.0
+
+sensor:
+  tau_real_min: 4.8                # min, Basu et al. 2015 (rango medido en DT1 con trazadores)
+  tau_real_max: 9.8                # min, Basu et al. 2015
+  ar1_coef: 0.95                   # coeficiente AR(1) por minuto, diseno del trabajo
+  sigma_nominal: 5.0               # mg/dL, diseno del trabajo
+  ganancia_sd: 0.05                # error de ganancia por noche, supuesto
+  lectura_min: 40.0                # mg/dL, limite inferior de lectura, supuesto (decision propia)
+  lectura_max: 400.0               # mg/dL, supuesto (decision propia)
+  compresion:                      # Baysal et al. 2014, sin segunda revision
+    fraccion_noches: 0.2
+    profundidad_min: 30.0
+    profundidad_max: 50.0
+    duracion_min: 20.0
+    duracion_max: 40.0
+    rampa: 5.0
+
+escenarios:                        # sigma en mg/dL, diseno del trabajo
+  nominal: {sigma: 5.0, compresion: false}
+  ruido_bajo: {sigma: 3.0, compresion: false}
+  ruido_alto: {sigma: 8.0, compresion: false}
+  compresion: {sigma: 5.0, compresion: true}
+tau_barrido: [4.8, 7.0, 9.8, 12.0]   # min, tau real fijo, diseno del trabajo (12 queda fuera del rango medido)
+
+algoritmos:
+  umbral_alarma: 70.0              # mg/dL, diseno del trabajo
+  umbral_rearme: 80.0              # mg/dL, histeresis, diseno del trabajo
+  horizonte_proyeccion: 30.0       # min, diseno del trabajo
+  B_ventana_puntos: 7              # 30 min a 5 min, diseno del trabajo
+  tau_poblacional: 7.0             # min, diseno del trabajo (para C y D)
+  kalman:                          # estado [Gs, pendiente, Gi, n] con n el ruido AR(1) del sensor
+    q_pendiente: 0.003             # (mg/dL/min)^2 por min, afinado con calibrar_kalman.py
+    sigma_medicion: 5.0            # mg/dL, desviacion estacionaria nominal del ruido AR(1), propiedad conocida del sensor
+    r_medicion: 0.0833             # mg^2/dL^2, varianza residual de la medicion = redondeo a 1 mg/dL (1/12), supuesto
+    prior_sd_glucosa: 20.0         # mg/dL, supuesto
+    prior_sd_pendiente: 1.0        # mg/dL/min, supuesto
+  calibracion_adelanto_max_fa_extra: 0.05   # falsas alarmas por noche de C permitidas sobre las de A, diseno del trabajo
+  calibracion_q_grilla: [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0]  # supuesto
+
+control:
+  umbral_suspension: 80.0          # mg/dL, diseno del trabajo
+  suspension_min: 30.0             # min, diseno del trabajo
+  suspension_max: 120.0            # min, diseno del trabajo
+
+metricas:
+  umbral_hipo: 70.0                # mg/dL, diseno del trabajo
+  umbral_hipo_severa: 54.0         # mg/dL, supuesto (umbral clinico nivel 2)
+  umbral_hipo_60: 60.0             # mg/dL, comparable con Maahs et al. 2014
+  evento_min_duracion: 15.0        # min, diseno del trabajo
+  ventana_antes: 60.0              # min antes del cruce, diseno del trabajo
+  ventana_despues: 30.0            # min despues del cruce, diseno del trabajo
+  falsa_alarma_horizonte: 30.0     # min, diseno del trabajo
+  caida_rapida: 2.0                # mg/dL/min, diseno del trabajo
+  caida_moderada: 1.0              # mg/dL/min, umbral adicional informativo (casi no hay caidas mayores que 2 con el modelo de Hovorka), supuesto
+  inicio_error_min: 30.0           # min, se descartan los primeros para MARD, supuesto
+  umbral_alto: 180.0               # mg/dL, glucosa matinal alta, diseno del trabajo

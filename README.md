@@ -11,8 +11,7 @@ Proyecto del grupo 1 del ramo Fisiología y Anatomía Humana (UTEM, Ingeniería 
 | Carpeta | Qué tiene |
 |---|---|
 | [`challenge/`](challenge/) | Lo que se entrega en el ramo: el documento de una página, el pitch con su diapositiva, las fuentes y el generador del Word |
-
-La simulación del modelo nuevo se suma en una carpeta propia cuando esté lista.
+| [`simulacion/`](simulacion/) | 1000 noches sintéticas: cuánto adelanta la alarma corregir el retraso del sensor (fase 1) y qué logra suspender la insulina (fase 2), con código, pruebas y resultados |
 
 ## De dónde viene
 
