@@ -4,7 +4,7 @@ Lo que decidí yo porque el diseño no lo especificaba, y por qué. Las cifras d
 
 ## 1. Entorno
 
-- Python 3.11.9 (`C:\Users\eario\AppData\Local\Programs\Python\Python311`). Tenía numpy, scipy y matplotlib. Instalé con pip pyyaml, pytest y ruff.
+- Python 3.11.9. Tenía numpy, scipy y matplotlib. Instalé con pip pyyaml, pytest y ruff.
 - Se corre con `python run_all.py`. Tarda unos 10 s.
 
 ## 2. Modelo fisiológico: de Bergman a Hovorka
