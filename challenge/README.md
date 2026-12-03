@@ -50,7 +50,7 @@ El documento de una página y el pitch pesan 5 % cada uno en la nota del ramo, 1
 ## Cómo se trabaja en esta carpeta
 
 - Cada hito tiene su archivo, y GitHub guarda cada versión.
-- Las cifras salen del análisis en [`3-analisis-de-viabilidad/`](https://github.com/Stenon5/simulacion-retraso-glucosa/tree/main/3-analisis-de-viabilidad) y de las guías en [`docs/`](https://github.com/Stenon5/simulacion-retraso-glucosa/tree/main/docs). Si una cifra no está ahí, se verifica en su fuente antes de usarla.
+- Las cifras salen del análisis en [`3-analisis-de-viabilidad/`](https://github.com/Stenon5/simulacion-retraso-glucosa/tree/main/3-analisis-de-viabilidad) y de las guías en [`docs/`](https://github.com/Stenon5/simulacion-retraso-glucosa/tree/main/docs), ambos en el repositorio anterior. También salen de [`fuentes-investigacion-2026-11-24.md`](fuentes-investigacion-2026-11-24.md) y de [`simulacion/results/resumen.md`](../simulacion/results/resumen.md). Si una cifra no está ahí, se verifica en su fuente antes de usarla.
 - Los comentarios que la profesora haga a cada entrega se anotan en el archivo de esa entrega.
 - Los mensajes de commit de esta carpeta deberían describirla, porque GitHub muestra el último junto a su nombre.
 

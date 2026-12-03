@@ -1,6 +1,6 @@
 # Fuentes para el documento final (investigación del 24 de noviembre de 2026)
 
-Barrido web hecho el 2026-11-24 para responder la retroalimentación de la entrega del problema (ver [`01-problema.md`](01-problema.md), sección Comentarios recibidos). Las cifras salen de resúmenes, tablas y registros oficiales leídos ese día. Lo marcado **sin verificar** salió de fragmentos de búsqueda o de lecturas automáticas y hay que confirmarlo en la fuente antes de citarlo.
+Barrido web hecho el 2026-11-24 para responder la retroalimentación de la entrega del problema (ver [`01-problema.md`](https://github.com/Stenon5/simulacion-retraso-glucosa/blob/main/4-challenge/01-problema.md), en el repositorio anterior, sección Comentarios recibidos). Las cifras salen de resúmenes, tablas y registros oficiales leídos ese día. Lo marcado **sin verificar** salió de fragmentos de búsqueda o de lecturas automáticas y hay que confirmarlo en la fuente antes de citarlo.
 
 ## 1. Magnitud del problema
 
