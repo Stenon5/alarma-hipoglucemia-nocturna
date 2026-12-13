@@ -75,5 +75,5 @@ Lo que no demuestra:
 
 1. [Glosario](glosario.md), para cualquier término que no conozcas.
 2. [Fichas técnicas](fichas/README.md), en orden: el cuerpo simulado, el sensor y sus algoritmos, la bomba y los resultados.
-3. [Estado](ESTADO.md), para saber qué falta y en qué ayudar.
+3. [Estado](ESTADO.md), para saber cómo quedó y qué no se probó.
 4. [CONTRIBUTING.md](../CONTRIBUTING.md), para empezar a trabajar.

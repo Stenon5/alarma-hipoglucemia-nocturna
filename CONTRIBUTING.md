@@ -1,5 +1,7 @@
 # Cómo colaborar
 
+El proyecto está cerrado. Esta guía sirve para leerlo o reproducirlo.
+
 Hay 2 caminos. Elige uno al empezar, no necesitas los dos.
 
 | Camino | Para quién | Qué necesitas instalar |
@@ -20,7 +22,7 @@ No se instala nada. Abre estos archivos en GitHub:
 - El documento de una página: [challenge/02-documento-final.md](challenge/02-documento-final.md). El mismo texto en Word está en [challenge/02-documento-final.docx](challenge/02-documento-final.docx).
 - El guion del pitch: [challenge/03-pitch.md](challenge/03-pitch.md).
 - La diapositiva: [challenge/03-pitch-diapositiva.pdf](challenge/03-pitch-diapositiva.pdf).
-- Lo que falta hacer: [docs/ESTADO.md](docs/ESTADO.md).
+- Cómo quedó el proyecto y qué no se probó: [docs/ESTADO.md](docs/ESTADO.md).
 
 Comprueba que funcionó: ves el guion con una tabla de 5 filas, desde «El problema» hasta «Cierre».
 
@@ -57,13 +59,13 @@ La última línea debe decir `28 passed` y no debe decir `failed` ni `error`. Si
 
 ### Camino 1: comprueba una cifra del pitch
 
-La frase del 20 % del pitch está mal explicada (es una de las tareas de [docs/ESTADO.md](docs/ESTADO.md)). Compruébalo tú:
+El guion cita cifras de la simulación. Compruébalas tú:
 
-1. Abre [challenge/03-pitch.md](challenge/03-pitch.md) y busca la fila «¿Lo simularon?». Dice que «en 2 de cada 10 noches la glucosa igual bajó».
+1. Abre [challenge/03-pitch.md](challenge/03-pitch.md) y busca la fila «¿Lo simularon?». Dice que suspender la insulina bajó las noches bajo 70 de 28 % a 15 %, y que en 2 de cada 10 noches igual sonaría la alarma.
 2. Abre [simulacion/results/resumen.md](simulacion/results/resumen.md) y busca el título «Fase 2: suspensión en bucle cerrado (escenario nominal)».
-3. En esa tabla, mira la columna «C nuestro» en 2 filas: «Noches con sangre < 70 (%)» y «Noches con Gs de C < 70, sonaría la alarma (%)».
+3. En esa tabla, mira las columnas «0 sin suspensión» y «C nuestro» en 2 filas: «Noches con sangre < 70 (%)» y «Noches con Gs de C < 70, sonaría la alarma (%)».
 
-Resultado que debes ver: 15,1 en la primera fila y 19,8 en la segunda. El «2 de cada 10» sale de la segunda, que son noches en que sonaría la alarma. La glucosa real bajo 70 con suspensión queda en 15 %. Con eso ya puedes reescribir la frase.
+Resultado que debes ver: 15,1 en la primera fila y 19,8 en la segunda. La glucosa real bajo 70 con suspensión queda en 15 %, desde cerca de 28 % sin ella. El «2 de cada 10» sale de la segunda fila, que son noches en que sonaría la alarma.
 
 ### Camino 2: cambia el umbral de suspensión
 
@@ -101,7 +103,7 @@ Un cambio por rama. Así se revisa más fácil.
 ```
 git switch -c mi-primer-cambio                       # crea una rama y se cambia a ella
 git add .                                            # marca todos tus cambios para guardarlos
-git commit -m "Corrige la frase del 20 % del pitch"  # guarda los cambios con una frase que dice qué hiciste
+git commit -m "Corrige una errata del pitch"    # guarda los cambios con una frase que dice qué hiciste
 git push -u origin mi-primer-cambio                  # sube tu rama a GitHub
 ```
 
@@ -133,7 +135,7 @@ Reglas del repositorio:
 | [README.md](README.md) | De qué trata el proyecto, en una página |
 | [docs/en-5-minutos.md](docs/en-5-minutos.md) | Cómo encajan las partes del sistema, sin código |
 | [docs/glosario.md](docs/glosario.md) | Términos explicados |
-| [docs/ESTADO.md](docs/ESTADO.md) | Qué falta hacer, por urgencia |
+| [docs/ESTADO.md](docs/ESTADO.md) | Cómo quedó el proyecto y qué no se probó |
 | [docs/fichas/README.md](docs/fichas/README.md) | 3 fichas técnicas de la simulación y sus fuentes |
 | [challenge/README.md](challenge/README.md) | Qué pide el Challenge y sus fechas |
 | [simulacion/README.md](simulacion/README.md) | Todos los comandos y resultados de la simulación |

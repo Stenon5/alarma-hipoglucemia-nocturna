@@ -1,5 +1,7 @@
 # Medidor no invasivo de glucosa
 
+> **Antecedente cerrado.** Fue el primer diseño del grupo y no prosperó. La propuesta final está en la [raíz del repositorio](../../README.md). Esta carpeta conserva su historial de cambios. Sus enlaces a `github.com/Stenon5/simulacion-retraso-glucosa` apuntan al repositorio anterior.
+
 Proyecto del grupo 1 del ramo Fisiología y Anatomía Humana (UTEM, Ingeniería Civil Biomédica, 2026). La pregunta: ¿se puede superar a GlucoWatch, el primer monitor no invasivo aprobado por la FDA, mezclando biomarcadores distintos?
 
 **Estado:** el análisis de viabilidad concluyó que el diseño propuesto, con infrarrojo medio, dos profundidades y EEG en el oído, no supera a GlucoWatch ni tiene sentido hoy frente a los monitores continuos (CGM). El grupo cambió de propuesta, y el Challenge sigue en el repositorio [alarma-hipoglucemia-nocturna](https://github.com/Stenon5/alarma-hipoglucemia-nocturna).

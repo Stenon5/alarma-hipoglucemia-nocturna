@@ -16,11 +16,11 @@ Resumen de cómo se desarrolla el Challenge del ramo Fisiología y Anatomía Hum
 
 | Hito | Fecha para la sección 572 (viernes) | Peso | Qué se entrega | Archivo | Estado |
 |---|---|---|---|---|---|
-| Entrega del problema | Viernes 6 de noviembre, bloque 4, en clase | Formativa, sin nota | Media página: qué problema y qué mecanismo lo explica. Se devuelve con comentarios | [`01-problema.md`](https://github.com/Stenon5/simulacion-retraso-glucosa/blob/main/4-challenge/01-problema.md), con [PDF](https://github.com/Stenon5/simulacion-retraso-glucosa/blob/main/4-challenge/01-problema-entrega.pdf) y [Word](https://github.com/Stenon5/simulacion-retraso-glucosa/blob/main/4-challenge/01-problema-entrega.docx), en el repositorio anterior | Entregada, con comentarios |
-| Documento de una página | Antes de la feria, en el aula virtual | 5 % | Problema, base fisiológica y solución, con al menos dos referencias | [`02-documento-final.md`](02-documento-final.md), con [Word](02-documento-final.docx) | Borrador listo |
-| Pitch de 3 minutos | Feria del Challenge, viernes 4 de diciembre (por confirmar) | 5 % | Presentación oral ante el curso y un panel, con una sola diapositiva | [`03-pitch.md`](03-pitch.md), con la [diapositiva](03-pitch-diapositiva.pdf) | Guion y diapositiva listos |
+| Entrega del problema | Viernes 6 de noviembre, bloque 4, en clase | Formativa, sin nota | Media página: qué problema y qué mecanismo lo explica. Se devuelve con comentarios | [`01-problema.md`](../historial/medidor-no-invasivo/4-challenge/01-problema.md), con [PDF](../historial/medidor-no-invasivo/4-challenge/01-problema-entrega.pdf) y [Word](../historial/medidor-no-invasivo/4-challenge/01-problema-entrega.docx), del diseño anterior | Entregada, con comentarios |
+| Documento de una página | Antes de la feria, en el aula virtual | 5 % | Problema, base fisiológica y solución, con al menos dos referencias | [`02-documento-final.md`](02-documento-final.md), con [Word](02-documento-final.docx) | Versión final |
+| Pitch de 3 minutos | Feria del Challenge, viernes 4 de diciembre | 5 % | Presentación oral ante el curso y un panel, con una sola diapositiva | [`03-pitch.md`](03-pitch.md), con la [diapositiva](03-pitch-diapositiva.pdf) | Presentado |
 
-**Por qué hay fechas dobles.** La recalendarización (versión 3, del 26 de octubre) trae dos calendarios: el de los miércoles, que pone la entrega del problema el 4 de noviembre y la feria el 2 de diciembre, y el de los viernes, que pone el 6 de noviembre y el 4 de diciembre. La sección 572 tiene clase los viernes, así que valen las segundas, pero conviene confirmarlo con la profesora. Las fechas de la presentación original del ramo (octubre y 9 u 11 de diciembre) ya no rigen.
+**Por qué hay fechas dobles.** La recalendarización (versión 3, del 26 de octubre) trae dos calendarios: el de los miércoles, que pone la entrega del problema el 4 de noviembre y la feria el 2 de diciembre, y el de los viernes, que pone el 6 de noviembre y el 4 de diciembre. La sección 572 tiene clase los viernes, así que valen las segundas. Las fechas de la presentación original del ramo (octubre y 9 u 11 de diciembre) ya no rigen.
 
 **Acompañamiento.** La recalendarización dedicó la clase del 30 de octubre a relanzar el Challenge y resolver consultas. El bloque 4 de las clases se usa para seminarios o para el trabajo del Challenge con la docente.
 
@@ -50,7 +50,7 @@ El documento de una página y el pitch pesan 5 % cada uno en la nota del ramo, 1
 ## Cómo se trabaja en esta carpeta
 
 - Cada hito tiene su archivo, y GitHub guarda cada versión.
-- Las cifras salen del análisis en [`3-analisis-de-viabilidad/`](https://github.com/Stenon5/simulacion-retraso-glucosa/tree/main/3-analisis-de-viabilidad) y de las guías en [`docs/`](https://github.com/Stenon5/simulacion-retraso-glucosa/tree/main/docs), ambos en el repositorio anterior. También salen de [`fuentes-investigacion-2026-11-24.md`](fuentes-investigacion-2026-11-24.md) y de [`simulacion/results/resumen.md`](../simulacion/results/resumen.md). Si una cifra no está ahí, se verifica en su fuente antes de usarla.
+- Las cifras salen del análisis en [`3-analisis-de-viabilidad/`](../historial/medidor-no-invasivo/3-analisis-de-viabilidad) y de las guías en [`docs/`](../historial/medidor-no-invasivo/docs), ambos del diseño anterior. También salen de [`fuentes-investigacion-2026-11-24.md`](fuentes-investigacion-2026-11-24.md) y de [`simulacion/results/resumen.md`](../simulacion/results/resumen.md). Si una cifra no está ahí, se verifica en su fuente antes de usarla.
 - Los comentarios que la profesora haga a cada entrega se anotan en el archivo de esa entrega.
 - Los mensajes de commit de esta carpeta deberían describirla, porque GitHub muestra el último junto a su nombre.
 

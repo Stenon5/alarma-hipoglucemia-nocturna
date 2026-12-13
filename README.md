@@ -14,7 +14,7 @@ Una persona con diabetes tipo 1 puede tener una hipoglucemia (glucosa bajo 70 mg
 
 ## Estado
 
-Borrador del documento y del pitch entregado, con correcciones pendientes para la entrega definitiva. La simulación cubre las fases 1 y 2. La fase 3 es solo diseño. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
+**Cerrado.** La propuesta se presentó en diciembre de 2026 y no se sigue desarrollando. La simulación cubre las fases 1 y 2. La fase 3 es solo diseño. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ## Empieza aquí
 
@@ -29,11 +29,12 @@ Borrador del documento y del pitch entregado, con correcciones pendientes para l
 |---|---|
 | [`challenge/`](challenge/) | Lo que se entrega en el ramo: el documento de una página, el pitch con su diapositiva, las fuentes y el generador del Word |
 | [`simulacion/`](simulacion/) | 1000 noches sintéticas: cuánto adelanta la alarma corregir el retraso del sensor (fase 1) y qué logra suspender la insulina (fase 2), con código, pruebas y resultados |
-| [`docs/`](docs/) | La documentación para quien se suma: explicación de 5 minutos, glosario, estado y fichas técnicas |
+| [`docs/`](docs/) | La documentación para quien llega: explicación de 5 minutos, glosario, estado y fichas técnicas |
+| [`historial/`](historial/medidor-no-invasivo/) | El diseño anterior, un medidor de glucosa no invasivo, con su análisis de viabilidad y la entrega del problema |
 
 ## De dónde viene
 
-El proyecto partió como un medidor de glucosa no invasivo. El análisis de viabilidad concluyó que ese diseño no funcionaba, y el grupo cambió a esta propuesta. Ese trabajo, con la entrega del problema del Challenge, sigue en [simulacion-retraso-glucosa](https://github.com/Stenon5/simulacion-retraso-glucosa).
+El proyecto partió como un medidor de glucosa no invasivo. El análisis de viabilidad concluyó que ese diseño no funcionaba, y el grupo cambió a esta propuesta. Ese trabajo, con la entrega del problema del Challenge, está en [`historial/medidor-no-invasivo/`](historial/medidor-no-invasivo/), con su historial de cambios completo.
 
 ## Cómo se usa
 
