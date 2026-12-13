@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Cuadernos de Jupyter
+.ipynb_checkpoints/
+
+# Node (los generadores de figuras usan npm)
+node_modules/
+
+# Salidas grandes o de borrador. Los resultados informados se suben al repositorio a propósito.
+2-simulacion/results/scratch/
+*.npz
+
+# Entorno y secretos
+.env
+*.key
+*.pem
+
+# Editores y sistemas operativos
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archivos de bloqueo de Word
+~$*

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: simulacion-retraso-glucosa
+message: >-
+  Si usas este repositorio, cítalo como se indica abajo. El repositorio contiene una
+  primera replicación en simulación, con datos sintéticos. No es un dispositivo médico.
+type: software
+authors:
+  - given-names: Eddie Andrés
+    family-names: Ríos Elgueta
+    orcid: https://orcid.org/0009-0001-9771-5787
+    affiliation: Universidad Tecnológica Metropolitana
+    alias: Stenon5
+repository-code: https://github.com/Stenon5/simulacion-retraso-glucosa
+abstract: >-
+  Especificación, criterios fijados de antemano, código y resultados de un
+  estudio de simulación que pregunta si el retraso de la glucosa entre la
+  sangre y el tejido se puede estimar con dos profundidades de medición sin
+  ninguna medición en sangre, y qué nivel de ruido del sensor haría falta para
+  lograrlo. Solo datos sintéticos, sin dispositivo y sin validación clínica.
+keywords:
+  - simulación
+  - estimación de estado
+  - filtro de Kalman
+  - replicación
+  - reproducibilidad
+license: MIT
+version: 0.1.0
+date-released: "2026-10-22"
