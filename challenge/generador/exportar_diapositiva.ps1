@@ -23,6 +23,9 @@ foreach ($paso in @(
   if (Test-Path $paso.Archivo) { Remove-Item $paso.Archivo }
   $p = Start-Process -FilePath $nav -ArgumentList ($comunes + $paso.Args + "`"$url`"") -PassThru -WindowStyle Hidden
   if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "El navegador no termino a tiempo." }
+  # Edge puede devolver el control antes de escribir el archivo: se espera hasta 30 s a que aparezca.
+  for ($i = 0; $i -lt 60 -and -not (Test-Path $paso.Archivo); $i++) { Start-Sleep -Milliseconds 500 }
   if (-not (Test-Path $paso.Archivo)) { throw "No se genero $($paso.Archivo)." }
+  Start-Sleep -Milliseconds 500   # deja que termine de escribirse
   Get-Item $paso.Archivo | Select-Object Name, Length
 }

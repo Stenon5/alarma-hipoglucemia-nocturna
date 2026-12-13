@@ -8,6 +8,8 @@ Qué falta, en orden de urgencia. Sin fechas por hilo: la única fecha dura es l
 
 Todo esto sale de la retroalimentación del documento final (borrador 1), que pide precisiones puntuales y no rehacer el proyecto. Cada fila es una tarea que se puede repartir.
 
+**Al 3 de diciembre:** las correcciones ya están aplicadas en [`challenge/02-documento-final.md`](../challenge/02-documento-final.md) (una página con 5 referencias), en el guion de [`challenge/03-pitch.md`](../challenge/03-pitch.md) y en la diapositiva. Falta que el grupo las revise, decida el reparto del guion, confirme la fecha de la feria, suba el documento y ensaye.
+
 | Hilo | Por qué | Siguiente paso | Issue |
 | --- | --- | --- | --- |
 | H1. Entrega definitiva del documento | El borrador 1 necesita ajustes antes de la entrega | Aplicar los 5 grupos de correcciones de la sección siguiente a `challenge/02-documento-final.md` y regenerar el Word con `challenge/generador/README.md` | Sin issue |

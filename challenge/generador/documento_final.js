@@ -1,4 +1,4 @@
-// Documento final del Challenge: todo el cuerpo en la primera pagina y solo las referencias en la segunda. El texto se lee de ../02-documento-final.md, seccion "Borrador 1".
+// Documento final del Challenge: cuerpo y referencias en una sola pagina. El texto se lee de ../02-documento-final.md, seccion "Versión final".
 // Uso: DOCFINAL_SALIDA=<ruta del docx> node documento_final.js
 // Estilo: el de los informes de laboratorio del autor, en version liviana. Cuerpo en Literata 9,5 pt, titulos de seccion en Montserrat,
 // azul 004E9A y texto 16223D. Al final llama a incrustar_fuentes.py, que mete las fuentes dentro del docx para que se vea igual en un equipo que no las tenga.
@@ -26,7 +26,7 @@ const MARGEN = num("DOCFINAL_MARGEN", 850);
 const MARGEN_V = num("DOCFINAL_MARGEN_V", MARGEN);
 const F = "Literata", FT = "Montserrat"; // cuerpo y titulos de seccion
 const AZUL = "004E9A", GRIS = "5F7196", TEXTO = "16223D"; // colores de los informes de laboratorio
-const SALTO = process.env.DOCFINAL_SALTO || "Referencias"; // titulo que abre la segunda pagina
+const SALTO = process.env.DOCFINAL_SALTO || ""; // titulo que abre una segunda pagina. Vacio: todo en una pagina, como pidio la profesora
 const RENGLON = { line: LINEA, lineRule: LineRuleType.EXACT }; // Literata trae mucho aire propio: el renglon se fija
 
 const t = (text, o = {}) => new TextRun({ text, font: F, size: C, color: TEXTO, ...o });
@@ -45,7 +45,7 @@ function rich(str, base = {}) {
 
 // ---- Lectura del .md
 const md = fs.readFileSync(path.join(__dirname, "..", "02-documento-final.md"), "utf8").replace(/\r\n/g, "\n");
-const ini = md.indexOf("## Borrador 1");
+const ini = md.indexOf("## Versión final");
 const lineas = md.slice(ini).split("\n").slice(1);
 const bloques = []; // {tipo, texto}
 let tabla = null;
@@ -69,7 +69,7 @@ const par = (children, o = {}) => new Paragraph({ children, spacing: { after: Ma
 const titulo = (text, salto = false) => new Paragraph({ keepNext: true, pageBreakBefore: salto, spacing: { before: Math.round(110 * ESP), after: Math.round(50 * ESP) },
   children: [t(text, { font: FT, bold: true, allCaps: true, characterSpacing: 14, color: AZUL, size: C - 3 })] });
 const vineta = (children) => new Paragraph({ numbering: { reference: "vinetas", level: 0 }, spacing: { after: Math.round(50 * ESP), ...RENGLON }, alignment: AlignmentType.JUSTIFIED, children });
-const ref = (children) => new Paragraph({ spacing: { after: 60, ...RENGLON }, indent: { left: 300, hanging: 300 }, alignment: AlignmentType.LEFT, children });
+const ref = (children) => new Paragraph({ spacing: { after: 40, line: num("DOCFINAL_REF_LINEA", 205), lineRule: LineRuleType.EXACT }, indent: { left: 300, hanging: 300 }, alignment: AlignmentType.LEFT, children });
 
 const ANCHO = 12240 - 2 * MARGEN;
 const COLS = [600, 1700, ANCHO - 2300];
@@ -102,7 +102,7 @@ for (const b of bloques) {
         children: [t(l3, { size: C - 3, color: GRIS })] }),
     );
   } else if (b.tipo === "parrafo" && hijos.length === 0) continue; // texto previo al encabezado (nota de fuente)
-  else if (b.tipo === "titulo") { enRefs = b.texto === "Referencias"; hijos.push(titulo(b.texto, b.texto.startsWith(SALTO))); } // la segunda pagina parte en este titulo
+  else if (b.tipo === "titulo") { enRefs = b.texto === "Referencias"; hijos.push(titulo(b.texto, SALTO !== "" && b.texto.startsWith(SALTO))); } // la segunda pagina parte en este titulo
   else if (b.tipo === "vineta") hijos.push(vineta(rich(b.texto)));
   else if (b.tipo === "tabla") hijos.push(construirTabla(b.filas), new Paragraph({ spacing: { after: 0, line: 60 }, children: [] }));
   else if (b.tipo === "parrafo") hijos.push(enRefs ? ref(rich(b.texto, { size: REF })) : par(rich(b.texto)));
@@ -110,7 +110,7 @@ for (const b of bloques) {
 
 const doc = new Document({
   creator: "Eddie Andrés Ríos Elgueta",
-  title: "Challenge de Ingeniería Biomédica · Documento final (borrador 1)",
+  title: "Challenge de Ingeniería Biomédica · Documento final",
   styles: { default: { document: { run: { font: F, size: C, color: TEXTO } } } },
   numbering: { config: [{ reference: "vinetas", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
     style: { paragraph: { indent: { left: 280, hanging: 200 } } } }] }] },

@@ -1,6 +1,6 @@
 # Generador del documento final y la diapositiva
 
-Genera `../02-documento-final.docx` a partir de `../02-documento-final.md`, sección «Borrador 1», y la diapositiva `../03-pitch-diapositiva.png` y `.pdf` a partir de `diapositiva.html`. El texto se cambia solo en el markdown y el Word se vuelve a generar.
+Genera `../02-documento-final.docx` a partir de `../02-documento-final.md`, sección «Versión final», y la diapositiva `../03-pitch-diapositiva.png` y `.pdf` a partir de `diapositiva.html`. El texto se cambia solo en el markdown y el Word se vuelve a generar.
 
 Estilo de los informes de laboratorio: Literata en el cuerpo, Montserrat en los títulos y el azul 004E9A.
 
