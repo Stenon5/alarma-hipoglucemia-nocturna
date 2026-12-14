@@ -1,6 +1,6 @@
 # Medidor no invasivo de glucosa
 
-> **Antecedente cerrado.** Fue el primer diseño del grupo y no prosperó. La propuesta final está en la [raíz del repositorio](../../README.md). Esta carpeta conserva su historial de cambios. Sus enlaces a `github.com/Stenon5/simulacion-retraso-glucosa` apuntan al repositorio anterior.
+> **Antecedente cerrado.** Fue el primer diseño del grupo y no prosperó. La propuesta final está en la [raíz del repositorio](../../README.md). Esta carpeta conserva su historial de cambios. El repositorio anterior se eliminó, así que sus enlaces a `github.com/Stenon5/simulacion-retraso-glucosa` ya no abren. Sus [issues y PR](issues-y-pr.md) se conservan aquí.
 
 Proyecto del grupo 1 del ramo Fisiología y Anatomía Humana (UTEM, Ingeniería Civil Biomédica, 2026). La pregunta: ¿se puede superar a GlucoWatch, el primer monitor no invasivo aprobado por la FDA, mezclando biomarcadores distintos?
 
